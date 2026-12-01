@@ -1,0 +1,4 @@
+/home/vboxuser/CMake1/build/CMakeFiles/console.dir
+/home/vboxuser/CMake1/build/CMakeFiles/Testing.dir
+/home/vboxuser/CMake1/build/CMakeFiles/edit_cache.dir
+/home/vboxuser/CMake1/build/CMakeFiles/rebuild_cache.dir

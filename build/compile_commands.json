@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/home/vboxuser/CMake1/build",
+  "command": "/usr/bin/g++ -I/home/vboxuser/CMake1/. -g -o CMakeFiles/console.dir/console.cpp.o -c /home/vboxuser/CMake1/console.cpp",
+  "file": "/home/vboxuser/CMake1/console.cpp",
+  "output": "/home/vboxuser/CMake1/build/CMakeFiles/console.dir/console.cpp.o"
+},
+{
+  "directory": "/home/vboxuser/CMake1/build",
+  "command": "/usr/bin/g++ -I/home/vboxuser/CMake1/. -g -o CMakeFiles/Testing.dir/main.cpp.o -c /home/vboxuser/CMake1/main.cpp",
+  "file": "/home/vboxuser/CMake1/main.cpp",
+  "output": "/home/vboxuser/CMake1/build/CMakeFiles/Testing.dir/main.cpp.o"
+}
+]

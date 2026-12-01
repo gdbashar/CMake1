@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/vboxuser/CMake1/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
