@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 4.2)
 
-project(Testing)
+project(packages)
 
 set(OSBitness 32)
 if(CMAKE_SIZEOF_VOID_P EQUAL 8)
@@ -13,9 +13,10 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${FullOutputDir}")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${FullOutputDir}") 
 
 include_directories(.)
+find_package(SDL2 REQUIRED)
+include_directories(${SDL2_INCLUDE_DIRS})
 
-add_library(console console.cpp)
 
 add_executable(${PROJECT_NAME} main.cpp)
 
-target_link_libraries(${PROJECT_NAME} console)
+target_link_libraries(${PROJECT_NAME} ${SDL2_LIBRARIES})

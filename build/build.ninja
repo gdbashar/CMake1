@@ -11,7 +11,7 @@
 # =============================================================================
 
 # =============================================================================
-# Project: Testing
+# Project: packages
 # Configurations: Debug
 # =============================================================================
 
@@ -41,79 +41,43 @@ include CMakeFiles/rules.ninja
 
 cmake_ninja_workdir = /home/vboxuser/CMake1/build/
 # =============================================================================
-# Object build statements for STATIC_LIBRARY target console
+# Object build statements for EXECUTABLE target packages
 
 
 #############################################
-# Order-only phony target for console
+# Order-only phony target for packages
 
-build cmake_object_order_depends_target_console: phony || .
+build cmake_object_order_depends_target_packages: phony || .
 
-build CMakeFiles/console.dir/console.cpp.o: CXX_COMPILER__console_unscanned_Debug /home/vboxuser/CMake1/console.cpp || cmake_object_order_depends_target_console
+build CMakeFiles/packages.dir/main.cpp.o: CXX_COMPILER__packages_unscanned_Debug /home/vboxuser/CMake1/main.cpp || cmake_object_order_depends_target_packages
   CONFIG = Debug
-  DEP_FILE = CMakeFiles/console.dir/console.cpp.o.d
+  DEP_FILE = CMakeFiles/packages.dir/main.cpp.o.d
   FLAGS = -g
-  INCLUDES = -I/home/vboxuser/CMake1/.
-  OBJECT_DIR = CMakeFiles/console.dir
-  OBJECT_FILE_DIR = CMakeFiles/console.dir
-  TARGET_SUPPORT_DIR = CMakeFiles/console.dir
+  INCLUDES = -I/home/vboxuser/CMake1/. -isystem /usr/include/SDL2
+  OBJECT_DIR = CMakeFiles/packages.dir
+  OBJECT_FILE_DIR = CMakeFiles/packages.dir
+  TARGET_SUPPORT_DIR = CMakeFiles/packages.dir
 
 
 # =============================================================================
-# Link build statements for STATIC_LIBRARY target console
+# Link build statements for EXECUTABLE target packages
 
 
 #############################################
-# Link the static library /home/vboxuser/CMake1/bin/Linux64/Debug/static libs/libconsole.a
+# Link the executable /home/vboxuser/CMake1/bin/Linux64/Debug/packages
 
-build /home/vboxuser/CMake1/bin/Linux64/Debug/static$ libs/libconsole.a: CXX_STATIC_LIBRARY_LINKER__console_Debug CMakeFiles/console.dir/console.cpp.o
+build /home/vboxuser/CMake1/bin/Linux64/Debug/packages: CXX_EXECUTABLE_LINKER__packages_Debug CMakeFiles/packages.dir/main.cpp.o | /usr/lib/x86_64-linux-gnu/libSDL2.so
   CONFIG = Debug
-  LANGUAGE_COMPILE_FLAGS = -g
-  OBJECT_DIR = CMakeFiles/console.dir
+  DEP_FILE = CMakeFiles/packages.dir/link.d
+  FLAGS = -g
+  LINK_FLAGS = -Wl,--dependency-file=CMakeFiles/packages.dir/link.d
+  LINK_LIBRARIES = /usr/lib/x86_64-linux-gnu/libSDL2.so
+  OBJECT_DIR = CMakeFiles/packages.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_FILE = "/home/vboxuser/CMake1/bin/Linux64/Debug/static libs/libconsole.a"
-  TARGET_PDB = console.a.dbg
-  TARGET_SUPPORT_DIR = CMakeFiles/console.dir
-
-# =============================================================================
-# Object build statements for EXECUTABLE target Testing
-
-
-#############################################
-# Order-only phony target for Testing
-
-build cmake_object_order_depends_target_Testing: phony || cmake_object_order_depends_target_console
-
-build CMakeFiles/Testing.dir/main.cpp.o: CXX_COMPILER__Testing_unscanned_Debug /home/vboxuser/CMake1/main.cpp || cmake_object_order_depends_target_Testing
-  CONFIG = Debug
-  DEP_FILE = CMakeFiles/Testing.dir/main.cpp.o.d
-  FLAGS = -g
-  INCLUDES = -I/home/vboxuser/CMake1/.
-  OBJECT_DIR = CMakeFiles/Testing.dir
-  OBJECT_FILE_DIR = CMakeFiles/Testing.dir
-  TARGET_SUPPORT_DIR = CMakeFiles/Testing.dir
-
-
-# =============================================================================
-# Link build statements for EXECUTABLE target Testing
-
-
-#############################################
-# Link the executable /home/vboxuser/CMake1/bin/Linux64/Debug/Testing
-
-build /home/vboxuser/CMake1/bin/Linux64/Debug/Testing: CXX_EXECUTABLE_LINKER__Testing_Debug CMakeFiles/Testing.dir/main.cpp.o | /home/vboxuser/CMake1/bin/Linux64/Debug/static$ libs/libconsole.a || /home/vboxuser/CMake1/bin/Linux64/Debug/static$ libs/libconsole.a
-  CONFIG = Debug
-  DEP_FILE = CMakeFiles/Testing.dir/link.d
-  FLAGS = -g
-  LINK_FLAGS = -Wl,--dependency-file=CMakeFiles/Testing.dir/link.d
-  LINK_LIBRARIES = "/home/vboxuser/CMake1/bin/Linux64/Debug/static libs/libconsole.a"
-  OBJECT_DIR = CMakeFiles/Testing.dir
-  POST_BUILD = :
-  PRE_LINK = :
-  TARGET_FILE = /home/vboxuser/CMake1/bin/Linux64/Debug/Testing
-  TARGET_PDB = Testing.dbg
-  TARGET_SUPPORT_DIR = CMakeFiles/Testing.dir
+  TARGET_FILE = /home/vboxuser/CMake1/bin/Linux64/Debug/packages
+  TARGET_PDB = packages.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles/packages.dir
 
 
 #############################################
@@ -141,11 +105,7 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 # =============================================================================
 # Target aliases.
 
-build Testing: phony /home/vboxuser/CMake1/bin/Linux64/Debug/Testing
-
-build console: phony /home/vboxuser/CMake1/bin/Linux64/Debug/static$ libs/libconsole.a
-
-build libconsole.a: phony /home/vboxuser/CMake1/bin/Linux64/Debug/static$ libs/libconsole.a
+build packages: phony /home/vboxuser/CMake1/bin/Linux64/Debug/packages
 
 # =============================================================================
 # Folder targets.
@@ -162,7 +122,7 @@ build codegen: phony
 #############################################
 # Folder: /home/vboxuser/CMake1/build
 
-build all: phony /home/vboxuser/CMake1/bin/Linux64/Debug/static$ libs/libconsole.a /home/vboxuser/CMake1/bin/Linux64/Debug/Testing
+build all: phony /home/vboxuser/CMake1/bin/Linux64/Debug/packages
 
 # =============================================================================
 # Built-in targets
@@ -171,14 +131,14 @@ build all: phony /home/vboxuser/CMake1/bin/Linux64/Debug/static$ libs/libconsole
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja /home/vboxuser/CMake1/build/cmake_install.cmake: RERUN_CMAKE | /home/vboxuser/CMake1/CMakeLists.txt /usr/share/cmake-4.2/Modules/CMakeCInformation.cmake /usr/share/cmake-4.2/Modules/CMakeCXXInformation.cmake /usr/share/cmake-4.2/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake-4.2/Modules/CMakeGenericSystem.cmake /usr/share/cmake-4.2/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake-4.2/Modules/CMakeLanguageInformation.cmake /usr/share/cmake-4.2/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake-4.2/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake-4.2/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake-4.2/Modules/Compiler/GNU-C.cmake /usr/share/cmake-4.2/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake-4.2/Modules/Compiler/GNU.cmake /usr/share/cmake-4.2/Modules/Internal/CMakeCLinkerInformation.cmake /usr/share/cmake-4.2/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake-4.2/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake-4.2/Modules/Linker/GNU-C.cmake /usr/share/cmake-4.2/Modules/Linker/GNU-CXX.cmake /usr/share/cmake-4.2/Modules/Linker/GNU.cmake /usr/share/cmake-4.2/Modules/Platform/Linker/GNU.cmake /usr/share/cmake-4.2/Modules/Platform/Linker/Linux-GNU-C.cmake /usr/share/cmake-4.2/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake-4.2/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake-4.2/Modules/Platform/Linux-GNU-C.cmake /usr/share/cmake-4.2/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake-4.2/Modules/Platform/Linux-GNU.cmake /usr/share/cmake-4.2/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake-4.2/Modules/Platform/Linux.cmake /usr/share/cmake-4.2/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.2.3/CMakeCCompiler.cmake CMakeFiles/4.2.3/CMakeCXXCompiler.cmake CMakeFiles/4.2.3/CMakeSystem.cmake
+build build.ninja /home/vboxuser/CMake1/build/cmake_install.cmake: RERUN_CMAKE | /home/vboxuser/CMake1/CMakeLists.txt /usr/lib/x86_64-linux-gnu/cmake/SDL2/sdl2-config-version.cmake /usr/lib/x86_64-linux-gnu/cmake/SDL2/sdl2-config.cmake /usr/share/cmake-4.2/Modules/CMakeCInformation.cmake /usr/share/cmake-4.2/Modules/CMakeCXXInformation.cmake /usr/share/cmake-4.2/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake-4.2/Modules/CMakeGenericSystem.cmake /usr/share/cmake-4.2/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake-4.2/Modules/CMakeLanguageInformation.cmake /usr/share/cmake-4.2/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake-4.2/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake-4.2/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake-4.2/Modules/Compiler/GNU-C.cmake /usr/share/cmake-4.2/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake-4.2/Modules/Compiler/GNU.cmake /usr/share/cmake-4.2/Modules/FeatureSummary.cmake /usr/share/cmake-4.2/Modules/Internal/CMakeCLinkerInformation.cmake /usr/share/cmake-4.2/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake-4.2/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake-4.2/Modules/Linker/GNU-C.cmake /usr/share/cmake-4.2/Modules/Linker/GNU-CXX.cmake /usr/share/cmake-4.2/Modules/Linker/GNU.cmake /usr/share/cmake-4.2/Modules/Platform/Linker/GNU.cmake /usr/share/cmake-4.2/Modules/Platform/Linker/Linux-GNU-C.cmake /usr/share/cmake-4.2/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake-4.2/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake-4.2/Modules/Platform/Linux-GNU-C.cmake /usr/share/cmake-4.2/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake-4.2/Modules/Platform/Linux-GNU.cmake /usr/share/cmake-4.2/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake-4.2/Modules/Platform/Linux.cmake /usr/share/cmake-4.2/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.2.3/CMakeCCompiler.cmake CMakeFiles/4.2.3/CMakeCXXCompiler.cmake CMakeFiles/4.2.3/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build /home/vboxuser/CMake1/CMakeLists.txt /usr/share/cmake-4.2/Modules/CMakeCInformation.cmake /usr/share/cmake-4.2/Modules/CMakeCXXInformation.cmake /usr/share/cmake-4.2/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake-4.2/Modules/CMakeGenericSystem.cmake /usr/share/cmake-4.2/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake-4.2/Modules/CMakeLanguageInformation.cmake /usr/share/cmake-4.2/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake-4.2/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake-4.2/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake-4.2/Modules/Compiler/GNU-C.cmake /usr/share/cmake-4.2/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake-4.2/Modules/Compiler/GNU.cmake /usr/share/cmake-4.2/Modules/Internal/CMakeCLinkerInformation.cmake /usr/share/cmake-4.2/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake-4.2/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake-4.2/Modules/Linker/GNU-C.cmake /usr/share/cmake-4.2/Modules/Linker/GNU-CXX.cmake /usr/share/cmake-4.2/Modules/Linker/GNU.cmake /usr/share/cmake-4.2/Modules/Platform/Linker/GNU.cmake /usr/share/cmake-4.2/Modules/Platform/Linker/Linux-GNU-C.cmake /usr/share/cmake-4.2/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake-4.2/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake-4.2/Modules/Platform/Linux-GNU-C.cmake /usr/share/cmake-4.2/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake-4.2/Modules/Platform/Linux-GNU.cmake /usr/share/cmake-4.2/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake-4.2/Modules/Platform/Linux.cmake /usr/share/cmake-4.2/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.2.3/CMakeCCompiler.cmake CMakeFiles/4.2.3/CMakeCXXCompiler.cmake CMakeFiles/4.2.3/CMakeSystem.cmake: phony
+build /home/vboxuser/CMake1/CMakeLists.txt /usr/lib/x86_64-linux-gnu/cmake/SDL2/sdl2-config-version.cmake /usr/lib/x86_64-linux-gnu/cmake/SDL2/sdl2-config.cmake /usr/share/cmake-4.2/Modules/CMakeCInformation.cmake /usr/share/cmake-4.2/Modules/CMakeCXXInformation.cmake /usr/share/cmake-4.2/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake-4.2/Modules/CMakeGenericSystem.cmake /usr/share/cmake-4.2/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake-4.2/Modules/CMakeLanguageInformation.cmake /usr/share/cmake-4.2/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake-4.2/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake-4.2/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake-4.2/Modules/Compiler/GNU-C.cmake /usr/share/cmake-4.2/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake-4.2/Modules/Compiler/GNU.cmake /usr/share/cmake-4.2/Modules/FeatureSummary.cmake /usr/share/cmake-4.2/Modules/Internal/CMakeCLinkerInformation.cmake /usr/share/cmake-4.2/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake-4.2/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake-4.2/Modules/Linker/GNU-C.cmake /usr/share/cmake-4.2/Modules/Linker/GNU-CXX.cmake /usr/share/cmake-4.2/Modules/Linker/GNU.cmake /usr/share/cmake-4.2/Modules/Platform/Linker/GNU.cmake /usr/share/cmake-4.2/Modules/Platform/Linker/Linux-GNU-C.cmake /usr/share/cmake-4.2/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake-4.2/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake-4.2/Modules/Platform/Linux-GNU-C.cmake /usr/share/cmake-4.2/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake-4.2/Modules/Platform/Linux-GNU.cmake /usr/share/cmake-4.2/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake-4.2/Modules/Platform/Linux.cmake /usr/share/cmake-4.2/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.2.3/CMakeCCompiler.cmake CMakeFiles/4.2.3/CMakeCXXCompiler.cmake CMakeFiles/4.2.3/CMakeSystem.cmake: phony
 
 
 #############################################

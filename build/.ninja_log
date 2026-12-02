@@ -1,9 +1,9 @@
 # ninja log v7
-1	93	1796150634972750950	build.ninja	599820586f78ad73
-1	93	1796150634971010640	/home/vboxuser/CMake1/build/cmake_install.cmake	599820586f78ad73
-1	31	1796150492048181755	CMakeFiles/Testing.dir/main.cpp.o	400f138c93cac7a7
+1	93	1796236760778104329	build.ninja	599820586f78ad73
+1	93	1796236760777093929	/home/vboxuser/CMake1/build/cmake_install.cmake	599820586f78ad73
+1	23	1796165118181787008	CMakeFiles/Testing.dir/main.cpp.o	400f138c93cac7a7
 0	196	1796150492047454378	CMakeFiles/console.dir/console.cpp.o	cfb2889de05adbdc
 1	20	1796150520948224261	/home/vboxuser/CMake1/bin/Linux64/Debug/static libs/libconsole.a	c7bff8030b71c115
-8	89	1796150634552145816	/home/vboxuser/CMake1/bin/Linux64/Debug/Testing	c483b338e2f8c635
-1	70	1796150660969215128	/home/vboxuser/CMake1/bin/Linux64/Debug/Testing	c483b338e2f8c635
-1	56	1796150772303001942	/home/vboxuser/CMake1/bin/Linux64/Debug/Testing	c483b338e2f8c635
+1	50	1796165121321922883	/home/vboxuser/CMake1/bin/Linux64/Debug/Testing	c483b338e2f8c635
+1	568	1796166858326202630	CMakeFiles/packages.dir/main.cpp.o	aac666a91aa78118
+569	633	1796166858894371417	/home/vboxuser/CMake1/bin/Linux64/Debug/packages	21f010dcb5fd7200

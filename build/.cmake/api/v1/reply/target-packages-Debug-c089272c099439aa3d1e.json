@@ -2,7 +2,7 @@
 	"artifacts" : 
 	[
 		{
-			"path" : "/home/vboxuser/CMake1/bin/Linux64/Debug/Testing"
+			"path" : "/home/vboxuser/CMake1/bin/Linux64/Debug/packages"
 		}
 	],
 	"backtrace" : 1,
@@ -26,19 +26,25 @@
 			{
 				"command" : 0,
 				"file" : 0,
-				"line" : 19,
+				"line" : 20,
 				"parent" : 0
 			},
 			{
 				"command" : 1,
 				"file" : 0,
-				"line" : 21,
+				"line" : 22,
 				"parent" : 0
 			},
 			{
 				"command" : 2,
 				"file" : 0,
 				"line" : 15,
+				"parent" : 0
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 17,
 				"parent" : 0
 			}
 		]
@@ -52,7 +58,7 @@
 	[
 		{
 			"backtrace" : 2,
-			"id" : "console::@6890427a1f51a3e7e1df"
+			"id" : "SDL2::SDL2::@6890427a1f51a3e7e1df"
 		}
 	],
 	"compileGroups" : 
@@ -69,6 +75,11 @@
 				{
 					"backtrace" : 3,
 					"path" : "/home/vboxuser/CMake1/."
+				},
+				{
+					"backtrace" : 4,
+					"isSystem" : true,
+					"path" : "/usr/include/SDL2"
 				}
 			],
 			"language" : "CXX",
@@ -78,14 +89,7 @@
 			]
 		}
 	],
-	"dependencies" : 
-	[
-		{
-			"backtrace" : 2,
-			"id" : "console::@6890427a1f51a3e7e1df"
-		}
-	],
-	"id" : "Testing::@6890427a1f51a3e7e1df",
+	"id" : "packages::@6890427a1f51a3e7e1df",
 	"link" : 
 	{
 		"commandFragments" : 
@@ -96,7 +100,7 @@
 			},
 			{
 				"backtrace" : 2,
-				"fragment" : "\"/home/vboxuser/CMake1/bin/Linux64/Debug/static libs/libconsole.a\"",
+				"fragment" : "/usr/lib/x86_64-linux-gnu/libSDL2.so",
 				"role" : "libraries"
 			}
 		],
@@ -106,11 +110,11 @@
 	[
 		{
 			"backtrace" : 2,
-			"id" : "console::@6890427a1f51a3e7e1df"
+			"id" : "SDL2::SDL2::@6890427a1f51a3e7e1df"
 		}
 	],
-	"name" : "Testing",
-	"nameOnDisk" : "Testing",
+	"name" : "packages",
+	"nameOnDisk" : "packages",
 	"paths" : 
 	{
 		"build" : ".",
